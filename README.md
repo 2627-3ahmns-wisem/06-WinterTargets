@@ -13,3 +13,27 @@ Das Paket **Unity UI (uGUI)** ist unter `Packages/manifest.json` als `com.unity.
 
 ## Unterricht
 Das vorhandene Spawning, der Score und der Sieg bei zehn Treffern sind **Ausgangscode**. Schüler:innen erweitern diese Mechaniken anhand der GitHub-Issues. Der Erstimport ist eine Ausgangsversion; keine Aufgaben sind vorweg implementiert.
+
+# E00
+
+## Spielablauf
+Nachdem das Spiel startet, spawnen jede Sekunde targets, welche bei Linksclick verschwinden. Oben in der Mitte befindet sich ein Text der den Score angibt. Hat der spieler 10 targets abgeschossen, erscheint ein "GEWONNEN" text und das Spiel ist vorbei.
+
+## Methoden Aufgaben
+
+### Start
+
+Spawned jede Sekunde ein target
+
+### Update
+
+- Produziert einen Sound beim Schießen.
+- Cancelled die target spawn Methode nachdem der Spieler gewonnen hat.
+
+### Spawn
+
+- Spawned ein target an einer random x (-365f, 365f) und y (-202f, 202f) position
+
+### OnMouseDown
+
+- Zerstört das target sobald es angeclickt wird
