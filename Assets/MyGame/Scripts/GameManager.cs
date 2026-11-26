@@ -1,4 +1,8 @@
+using System.Drawing;
+using System.Globalization;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -7,27 +11,70 @@ public class GameManager : MonoBehaviour
     public GameObject parentOfTargets;
     public GameObject winSprite;
     public Text scoreText;
+
+    [Header("UI")]
+    [SerializeField] private GameObject EndUI;
+    [SerializeField] private GameObject PlayingUI;
+    [SerializeField] private TMP_Text timerText;
+    [SerializeField] private TMP_Text endScore;
+    [SerializeField] private TMP_Text winText;
+
     
+
+    [SerializeField] private float time = 60f;
+    private bool roundOver = false;
     private int score = 0;
-    private bool win = false;
+    
+
 
     private void Start()
     {
+        EndUI.SetActive(false);
+        PlayingUI.SetActive(true);
         InvokeRepeating("Spawn",1f,1f);
     }
 
     private void Update()
     {
         //if the player hits 10 times, the player has won and the Spawn method will not called further. 
-        if(win)
+        if(roundOver)
         {
+            PlayingUI.SetActive(false);
+            EndUI.SetActive(true);
+            endScore.text = "Score: " + score;
+
+            if (score >= 10)
+            {
+                winText.text = "YOU WON";
+            }
+            else
+            {
+                winText.text = "YOU LOSE";
+            }
+
             CancelInvoke("Spawn");
+            Destroy(GameObject.FindWithTag("Target"));
         }
 
         //every shoot (clicking left mouse button) produce a shooting sound.
         if (Input.GetMouseButtonDown(0))
         {
             gameObject.GetComponent<AudioSource>().Play();
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (time > 0f)
+        {
+            time -= Time.fixedDeltaTime;
+            timerText.text = time.ToString("00.000", CultureInfo.InvariantCulture) + "s";
+            if (time <= 0)
+             {
+                 roundOver = true;
+                 time = 0;
+                 timerText.text = time.ToString("00.000", CultureInfo.InvariantCulture) + "s";
+             }
         }
     }
 
@@ -53,10 +100,10 @@ public class GameManager : MonoBehaviour
 
         scoreText.text = score.ToString();
 
-        if (score >= 10)
-        {
-            win = true;
-            winSprite.SetActive(true);
-        }
+    }
+
+    public void Retry()
+    {
+        SceneManager.LoadScene(0);
     }
 }

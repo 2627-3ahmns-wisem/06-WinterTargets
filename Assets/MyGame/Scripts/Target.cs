@@ -11,6 +11,7 @@ public class Target : MonoBehaviour
         Destroy(gameObject, 2f);
     }
 
+
     private void OnMouseDown()
     {
         //call the IncrementScore() method from the GameManager Script
