@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public GameObject target;
+    public GameObject[] targets;
     public GameObject parentOfTargets;
     public GameObject winSprite;
     public Text scoreText;
@@ -88,14 +88,14 @@ public class GameManager : MonoBehaviour
 
         Vector2 random2DPosition = new Vector2(randomX, randomY);
 
-        GameObject newTarget = Instantiate(target, parentOfTargets.transform);
+        GameObject newTarget = Instantiate(targets[Random.Range(0, 3)], parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;
     }
 
     //is called in the class Target
-    public void IncrementScore()
+    public void IncrementScore(int value)
     {
-        score++;
+        score += value;
         print(score);
 
         scoreText.text = score.ToString();

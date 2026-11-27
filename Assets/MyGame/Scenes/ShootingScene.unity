@@ -1595,7 +1595,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a34cbe36b907671418aeb6cb6c5d45b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 4591863265193547165, guid: 8231af953bb0e89419196a7873c28127, type: 3}
+  targets:
+  - {fileID: 4591863265193547165, guid: 8231af953bb0e89419196a7873c28127, type: 3}
+  - {fileID: 969609956713620422, guid: 55b4d437dd5feae4b9fb326f065bb007, type: 3}
+  - {fileID: 4732091728248986333, guid: 42fb106e6b96d5c488365c37891e1ca1, type: 3}
+  - {fileID: 0}
   parentOfTargets: {fileID: 958871934}
   winSprite: {fileID: 73667832}
   scoreText: {fileID: 821733796}
