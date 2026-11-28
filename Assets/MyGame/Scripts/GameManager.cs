@@ -88,7 +88,7 @@ public class GameManager : MonoBehaviour
 
         Vector2 random2DPosition = new Vector2(randomX, randomY);
 
-        GameObject newTarget = Instantiate(targets[Random.Range(0, 3)], parentOfTargets.transform);
+        GameObject newTarget = Instantiate(targets[Random.Range(0, 4)], parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;
     }
 
