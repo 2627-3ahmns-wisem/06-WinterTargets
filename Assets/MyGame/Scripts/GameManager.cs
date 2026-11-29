@@ -1,6 +1,8 @@
 using System.Drawing;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -19,7 +21,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text endScore;
     [SerializeField] private TMP_Text winText;
 
-    
+    [Header("Target RNG")]
+    [SerializeField] private float randTarget;
+    [SerializeField] private int chosenTarget;
 
     [SerializeField] private float time = 60f;
     private bool roundOver = false;
@@ -87,8 +91,29 @@ public class GameManager : MonoBehaviour
         float randomY = Random.Range(-202f,202f);
 
         Vector2 random2DPosition = new Vector2(randomX, randomY);
+            
+        randTarget = Random.Range(0f, 100f);
 
-        GameObject newTarget = Instantiate(targets[Random.Range(0, 4)], parentOfTargets.transform);
+        if (randTarget < 50)
+        {
+            chosenTarget = 0;
+        }
+        else if (randTarget < 70)
+        {
+            chosenTarget = 1;
+        } 
+        else if (randTarget < 90)
+        {
+            chosenTarget = 2;
+        }
+        else
+        {
+            chosenTarget = 3;
+        }
+
+        Debug.Log(randTarget + ", " + chosenTarget);
+
+        GameObject newTarget = Instantiate(targets[chosenTarget], parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;
     }
 

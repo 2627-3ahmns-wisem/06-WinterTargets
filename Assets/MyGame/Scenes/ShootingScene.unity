@@ -1597,8 +1597,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targets:
   - {fileID: 4591863265193547165, guid: 8231af953bb0e89419196a7873c28127, type: 3}
-  - {fileID: 969609956713620422, guid: 55b4d437dd5feae4b9fb326f065bb007, type: 3}
   - {fileID: 4732091728248986333, guid: 42fb106e6b96d5c488365c37891e1ca1, type: 3}
+  - {fileID: 969609956713620422, guid: 55b4d437dd5feae4b9fb326f065bb007, type: 3}
   - {fileID: 1416638019777373341, guid: 580fff8ee395433448a45fb8cb0b749c, type: 3}
   parentOfTargets: {fileID: 958871934}
   winSprite: {fileID: 73667832}
@@ -1608,6 +1608,8 @@ MonoBehaviour:
   timerText: {fileID: 811231028}
   endScore: {fileID: 945973095}
   winText: {fileID: 1888411522}
+  randTarget: 0
+  chosenTarget: 0
   time: 60
 --- !u!4 &1945834112
 Transform:
