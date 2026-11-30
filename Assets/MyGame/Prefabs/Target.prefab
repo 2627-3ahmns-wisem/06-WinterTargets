@@ -143,3 +143,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameManager: {fileID: 0}
   value: 5
+  maxSpeed: 1

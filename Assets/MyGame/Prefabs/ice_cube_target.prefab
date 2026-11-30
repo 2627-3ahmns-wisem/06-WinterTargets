@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Target
   gameManager: {fileID: 0}
   value: -10
+  maxSpeed: 2
 --- !u!65 &6494727713750691511
 BoxCollider:
   m_ObjectHideFlags: 0
