@@ -91,7 +91,9 @@ public class GameManager : MonoBehaviour
         float randomY = Random.Range(-202f,202f);
 
         Vector2 random2DPosition = new Vector2(randomX, randomY);
-            
+        
+        #region randomTargetChoosing
+
         randTarget = Random.Range(0f, 100f);
 
         if (randTarget < 50)
@@ -112,6 +114,8 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log(randTarget + ", " + chosenTarget);
+
+        #endregion
 
         GameObject newTarget = Instantiate(targets[chosenTarget], parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;

@@ -7,7 +7,11 @@ public class Target : MonoBehaviour
     public int value;
     public float maxSpeed;
 
+
     private Vector2 targetMovement;
+
+    private float speedX;
+    private float speedY;
     
 
     private void Start()
@@ -16,12 +20,40 @@ public class Target : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         Destroy(gameObject, 2f);
 
-        targetMovement = new Vector2(Random.Range(-maxSpeed, maxSpeed), Random.Range(-maxSpeed, maxSpeed));
+        speedX = Random.Range(-maxSpeed, maxSpeed);
+        speedY = Random.Range(-maxSpeed, maxSpeed);
+
+        targetMovement = new Vector2(speedX, speedY);
     }
 
     private void FixedUpdate()
     {
         transform.Translate(targetMovement * Time.fixedDeltaTime);
+
+        #region flipMovement
+
+        if (transform.position.x > 8)
+        {
+            targetMovement = new Vector2(-targetMovement.x, targetMovement.y);
+        }
+
+        if (transform.position.x < -8)
+        {
+            targetMovement = new Vector2(-targetMovement.x, targetMovement.y);
+        }
+
+        if (transform.position.y > 4)
+        {
+            targetMovement = new Vector2(targetMovement.x, -targetMovement.y);
+        }
+        
+        if (transform.position.y < -4)
+        {
+            targetMovement = new Vector2(targetMovement.x, -targetMovement.y);
+        }
+
+        #endregion
+
     }
 
     private void OnMouseDown()
