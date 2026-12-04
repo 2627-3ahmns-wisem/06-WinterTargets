@@ -37,3 +37,11 @@ Spawned jede Sekunde ein target
 ### OnMouseDown
 
 - Zerstört das target sobald es angeclickt wird
+
+# P05
+
+## Quellen
+
+Hintergrund Bild: https://www.amazon.com/dp/B07VCYS5BB?lv=shuf&channelId=500&plpRedirect=mhFallback&th=1
+
+Shooting-sfx: https://pixabay.com/sound-effects/film-special-effects-chunks-of-ice-shattering-ice-blocks-breaking-466220/

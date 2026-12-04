@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] private ParticleSystem cursorParticles;
+
     public GameObject[] targets;
     public GameObject parentOfTargets;
     public GameObject winSprite;
@@ -33,6 +35,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        cursorParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        gameObject.GetComponent<AudioSource>().time = 1.6f;
         EndUI.SetActive(false);
         PlayingUI.SetActive(true);
         InvokeRepeating("Spawn",1f,1f);
@@ -63,8 +68,25 @@ public class GameManager : MonoBehaviour
         //every shoot (clicking left mouse button) produce a shooting sound.
         if (Input.GetMouseButtonDown(0))
         {
+            gameObject.GetComponent<AudioSource>().time = 1.6f;
             gameObject.GetComponent<AudioSource>().Play();
+            
+            Vector3 mousePos = Input.mousePosition;
+            mousePos.z = Mathf.Abs(Camera.main.transform.position.z);
+
+            Vector3 spawnPos = Camera.main.ScreenToWorldPoint(mousePos);
+            spawnPos.z = 0f; // Keep on the 2D gameplay plane
+
+            cursorParticles.transform.position = Camera.main.ScreenToWorldPoint(mousePos);
+            cursorParticles.Emit(5);
+            Debug.Log("Particles!");
         }
+
+        if (gameObject.GetComponent<AudioSource>().time > 2.6f) 
+        {
+            gameObject.GetComponent<AudioSource>().Stop();
+        }
+
     }
 
     void FixedUpdate()
