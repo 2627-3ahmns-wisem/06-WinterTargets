@@ -9,7 +9,11 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+
+    [SerializeField] private GameObject frostOverlay;
     [SerializeField] private ParticleSystem cursorParticles;
+
+    public int doubleMultiplierShotsLeft = 0;
 
     public GameObject[] targets;
     public GameObject parentOfTargets;
@@ -80,14 +84,27 @@ public class GameManager : MonoBehaviour
             cursorParticles.transform.position = Camera.main.ScreenToWorldPoint(mousePos);
             cursorParticles.Emit(5);
             Debug.Log("Particles!");
+
+
+
+            if (doubleMultiplierShotsLeft > 1)
+            {
+                doubleMultiplierShotsLeft--;
+                frostOverlay.SetActive(true);
+            }
+            else
+            {
+                frostOverlay.SetActive(false);
+            }
+            print(doubleMultiplierShotsLeft);
         }
 
         if (gameObject.GetComponent<AudioSource>().time > 2.6f) 
         {
             gameObject.GetComponent<AudioSource>().Stop();
         }
-
     }
+
 
     void FixedUpdate()
     {
@@ -118,21 +135,25 @@ public class GameManager : MonoBehaviour
 
         randTarget = Random.Range(0f, 100f);
 
-        if (randTarget < 50)
+        if (randTarget < 40)
         {
             chosenTarget = 0;
         }
-        else if (randTarget < 70)
+        else if (randTarget < 60)
         {
             chosenTarget = 1;
         } 
-        else if (randTarget < 90)
+        else if (randTarget < 80)
         {
             chosenTarget = 2;
         }
-        else
+        else if (randTarget < 90)
         {
             chosenTarget = 3;
+        }
+        else
+        {
+            chosenTarget = 4;
         }
 
         Debug.Log(randTarget + ", " + chosenTarget);
@@ -146,7 +167,15 @@ public class GameManager : MonoBehaviour
     //is called in the class Target
     public void IncrementScore(int value)
     {
-        score += value;
+        if (doubleMultiplierShotsLeft > 0)
+        {
+            score += value * 2;
+        }
+        else
+        {
+            score += value;
+        }
+
         print(score);
 
         scoreText.text = score.ToString();
