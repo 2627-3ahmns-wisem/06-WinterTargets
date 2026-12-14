@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PowerUp : MonoBehaviour
@@ -59,5 +60,7 @@ public class PowerUp : MonoBehaviour
     {
         gameManager.doubleMultiplierShotsLeft = 4;
         Destroy(gameObject);
+        gameManager.PowerUpMultiplier();
     }
+
 }

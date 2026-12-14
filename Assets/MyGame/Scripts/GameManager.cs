@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Drawing;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -13,6 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject frostOverlay;
     [SerializeField] private ParticleSystem cursorParticles;
 
+    public bool doubleMultiplier = false;
     public int doubleMultiplierShotsLeft = 0;
 
     public GameObject[] targets;
@@ -87,16 +89,16 @@ public class GameManager : MonoBehaviour
 
 
 
-            if (doubleMultiplierShotsLeft > 1)
-            {
-                doubleMultiplierShotsLeft--;
-                frostOverlay.SetActive(true);
-            }
-            else
-            {
-                frostOverlay.SetActive(false);
-            }
-            print(doubleMultiplierShotsLeft);
+
+        }
+
+        if (doubleMultiplier)
+        {
+            frostOverlay.SetActive(true);
+        }
+        else
+        {
+            frostOverlay.SetActive(false);
         }
 
         if (gameObject.GetComponent<AudioSource>().time > 2.6f) 
@@ -167,7 +169,7 @@ public class GameManager : MonoBehaviour
     //is called in the class Target
     public void IncrementScore(int value)
     {
-        if (doubleMultiplierShotsLeft > 0)
+        if (doubleMultiplier)
         {
             score += value * 2;
         }
@@ -185,5 +187,17 @@ public class GameManager : MonoBehaviour
     public void Retry()
     {
         SceneManager.LoadScene(0);
+    }
+
+        public IEnumerator Multiplier()
+    {
+        doubleMultiplier = true;
+        yield return new WaitForSeconds(10f);
+        doubleMultiplier = false;
+    }
+
+    public void PowerUpMultiplier()
+    {
+        StartCoroutine(Multiplier());
     }
 }
