@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
             EndUI.SetActive(true);
             endScore.text = "Score: " + score;
 
-            if (score >= 10)
+            if (score >= 500)
             {
                 winText.text = "YOU WON";
             }
